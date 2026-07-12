@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cross the BRIDGE — Phase 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3E6;
+    --card:#FFFDF8;
+    --line:#E7DBC5;
+    --ink:#2E2013;
+    --muted:#8A7862;
+    --orange:#D9542F;
+    --gold:#F2A73B;
+    --yellow:#F6D06B;
+    --green:#A9C08F;
+    --blue:#6FA3C0;
+    --purple:#A794D1;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Poppins',system-ui,sans-serif;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .stripe{
+    width:100%;
+    height:5px;
+    display:flex;
+    flex-shrink:0;
+  }
+  .stripe span{flex:1;}
+  .topbar{
+    width:100%;
+    max-width:560px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 20px 0 20px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .brand .pill{
+    background:var(--ink);
+    color:var(--cream);
+    font-weight:800;
+    font-size:12px;
+    letter-spacing:1.5px;
+    padding:6px 12px;
+    border-radius:999px;
+  }
+  .brand .phase{
+    font-size:13px;
+    color:var(--muted);
+    font-weight:500;
+  }
+  .status{
+    font-size:11px;
+    color:var(--muted);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+  .dot.live{background:#7FA86B;}
+  .dot.preview{background:var(--gold);}
+
+  main{
+    width:100%;
+    max-width:560px;
+    padding:24px 20px 60px 20px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:36px 30px;
+    box-shadow:0 2px 14px rgba(46,32,19,0.05);
+  }
+
+  /* Landing / Reflection */
+  .center-screen{
+    text-align:center;
+    padding:20px 6px;
+  }
+  .center-screen h1{
+    font-size:30px;
+    font-weight:800;
+    margin:0 0 14px 0;
+    line-height:1.25;
+  }
+  .center-screen p{
+    font-size:15.5px;
+    color:var(--muted);
+    line-height:1.65;
+    margin:0 0 28px 0;
+  }
+  .lock-note{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size:13px;
+    color:var(--muted);
+    background:#F3EADA;
+    padding:8px 14px;
+    border-radius:999px;
+    margin-bottom:28px;
+  }
+
+  .btn{
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+    font-weight:700;
+    font-size:15px;
+    border-radius:999px;
+    padding:14px 30px;
+    transition:transform .15s ease, opacity .15s ease;
+  }
+  .btn:active{transform:scale(0.97);}
+  .btn-primary{
+    background:var(--orange);
+    color:#fff;
+  }
+  .btn-primary:disabled{
+    opacity:0.35;
+    cursor:not-allowed;
+  }
+  .btn-text{
+    background:none;
+    color:var(--muted);
+    font-weight:600;
+    padding:14px 10px;
+  }
+
+  /* Progress dots */
+  .progress{
+    display:flex;
+    justify-content:center;
+    gap:9px;
+    margin-bottom:26px;
+  }
+  .progress i{
+    width:8px;height:8px;border-radius:50%;
+    background:transparent;
+    border:1.5px solid var(--line);
+    display:inline-block;
+  }
+  .progress i.done{background:var(--orange);border-color:var(--orange);}
+  .progress i.current{background:var(--ink);border-color:var(--ink);width:10px;height:10px;}
+
+  .eyebrow{
+    text-transform:uppercase;
+    font-size:11.5px;
+    letter-spacing:1.5px;
+    color:var(--muted);
+    font-weight:700;
+    text-align:center;
+    margin-bottom:10px;
+  }
+  .situation-text{
+    font-size:21px;
+    font-weight:600;
+    line-height:1.5;
+    text-align:center;
+    margin:0 0 30px 0;
+  }
+
+  .question{margin-bottom:24px;}
+  .question:last-of-type{margin-bottom:30px;}
+  .question .qtext{
+    font-size:14.5px;
+    font-weight:700;
+    margin-bottom:10px;
+  }
+  .options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .opt-btn{
+    border:1.5px solid var(--line);
+    background:transparent;
+    color:var(--ink);
+    font-family:inherit;
+    font-size:13.5px;
+    font-weight:600;
+    padding:9px 16px;
+    border-radius:999px;
+    cursor:pointer;
+    transition:all .15s ease;
+  }
+  .opt-btn:hover{border-color:var(--ink);}
+  .opt-btn.selected{
+    background:var(--ink);
+    border-color:var(--ink);
+    color:var(--cream);
+  }
+
+  .actions{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:8px;
+  }
+
+  /* Results */
+  .result-block{margin-bottom:22px;}
+  .result-block .qtext{
+    font-size:14.5px;
+    font-weight:700;
+    margin-bottom:12px;
+  }
+  .bar-row{
+    margin-bottom:10px;
+  }
+  .bar-label{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    font-weight:600;
+    margin-bottom:5px;
+  }
+  .bar-label .pct{color:var(--muted);font-weight:600;}
+  .bar-track{
+    background:#EFE6D5;
+    border-radius:999px;
+    height:9px;
+    overflow:hidden;
+  }
+  .bar-fill{
+    height:100%;
+    border-radius:999px;
+    width:0%;
+    transition:width .7s ease;
+  }
+  .you-marker{
+    font-size:11px;
+    color:var(--muted);
+    margin-left:6px;
+    font-weight:600;
+  }
+  .response-count{
+    text-align:center;
+    font-size:12.5px;
+    color:var(--muted);
+    font-style:italic;
+    margin-top:8px;
+    margin-bottom:24px;
+  }
+  .loading-line{
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+    padding:40px 0;
+  }
+
+  @media (max-width:420px){
+    .card{padding:28px 20px;}
+    .center-screen h1{font-size:25px;}
+    .situation-text{font-size:19px;}
+  }
+</style>
+</head>
+<body>
+
+  <div class="stripe">
+    <span style="background:#D9542F"></span>
+    <span style="background:#F2A73B"></span>
+    <span style="background:#F6D06B"></span>
+    <span style="background:#A9C08F"></span>
+    <span style="background:#6FA3C0"></span>
+    <span style="background:#A794D1"></span>
+  </div>
+
+  <div class="topbar">
+    <div class="brand">
+      <span class="pill">BRIDGE</span>
+      <span class="phase">Phase 1 · Interactive Opening</span>
+    </div>
+    <div class="status" id="storageStatus"></div>
+  </div>
+
+  <main>
+    <div class="card" id="app">
+      <div class="loading-line">Loading…</div>
+    </div>
+  </main>
+
+<script>
+/* ---------------- Content ---------------- */
+const situations = [
+  "A student is being told that a course or career is “not for their gender.”",
+  "A female student is being assigned documentation work instead of programming, because classmates assume men are better at technical work.",
+  "A student is being repeatedly addressed in a way they've already said makes them uncomfortable.",
+  "A person is being excluded because of assumptions about their sexuality.",
+  "A male student is being mocked for showing emotion or asking for help."
+];
+
+const questions = [
+  { id:'q1', text:'Is the statement…', options:['Harmless','Inappropriate','Discriminatory'], color:'var(--orange)' },
+  { id:'q2', text:'Would you…', options:['Speak up','Stay silent','Ask for clarification'], color:'var(--blue)' },
+  { id:'q3', text:'Have you seen this happen before?', options:['Yes','No','Not sure'], color:'var(--green)' }
+];
+
+/* ---------------- State ---------------- */
+let screen = 'loading';   // loading | landing | poll | results | reflection
+let currentSituation = 0;
+let currentAnswers = {};
+let votedThisSession = new Set();
+let resultsCache = {};
+let storageAvailable = false;
+let resultsLoading = false;
+
+const app = document.getElementById('app');
+const statusEl = document.getElementById('storageStatus');
+
+/* ---------------- Storage helpers ---------------- */
+// Each vote is written as its own key so concurrent participants never
+// overwrite each other's responses. Results are computed by listing and
+// aggregating all vote keys for a given situation.
+
+async function detectStorage(){
+  try{
+    if (window.storage) {
+      await window.storage.set('bridge_ping', String(Date.now()), true);
+      storageAvailable = true;
+      return;
+    }
+  }catch(e){ /* fall through */ }
+  storageAvailable = false;
+}
+
+// fallback in-memory store, only used if window.storage isn't present
+// (e.g. previewing this file outside of a Claude artifact)
+const localFallback = {};
+
+async function submitVote(situationIndex, answers){
+  const key = 'p1:s' + situationIndex + ':' + Date.now() + '-' + Math.random().toString(36).slice(2,8);
+  try{
+    if (storageAvailable){
+      await window.storage.set(key, JSON.stringify(answers), true);
+      return;
+    }
+  }catch(e){ console.error('Storage error while voting:', e); }
+  localFallback[situationIndex] = localFallback[situationIndex] || [];
+  localFallback[situationIndex].push(answers);
+}
+
+function emptyCounts(){
+  const counts = {};
+  questions.forEach(q => {
+    counts[q.id] = {};
+    q.options.forEach(opt => counts[q.id][opt] = 0);
+  });
+  return counts;
+}
+
+async function getResults(situationIndex){
+  const counts = emptyCounts();
+  let total = 0;
+  try{
+    if (storageAvailable){
+      const listRes = await window.storage.list('p1:s' + situationIndex + ':', true);
+      const keys = (listRes && listRes.keys) ? listRes.keys : [];
+      const values = await Promise.all(keys.map(k =>
+        window.storage.get(k, true).catch(() => null)
+      ));
+      values.forEach(v => {
+        if (!v) return;
+        try{
+          const ans = JSON.parse(v.value);
+          questions.forEach(q => { if (ans[q.id] && counts[q.id][ans[q.id]] !== undefined) counts[q.id][ans[q.id]]++; });
+          total++;
+        }catch(e){ /* skip malformed entry */ }
+      });
+      return { counts, total };
+    }
+  }catch(e){ console.error('Storage error while reading results:', e); }
+
+  const local = localFallback[situationIndex] || [];
+  local.forEach(ans => {
+    questions.forEach(q => { if (ans[q.id]) counts[q.id][ans[q.id]]++; });
+    total++;
+  });
+  return { counts, total };
+}
+
+/* ---------------- Rendering ---------------- */
+
+function renderStatus(){
+  statusEl.innerHTML = storageAvailable
+    ? '<span class="dot live"></span>Live shared results'
+    : '<span class="dot preview"></span>Preview mode · this device only';
+}
+
+function render(){
+  if (screen === 'loading')    return renderLoading();
+  if (screen === 'landing')    return renderLanding();
+  if (screen === 'poll')       return renderPoll();
+  if (screen === 'results')    return renderResults();
+  if (screen === 'reflection') return renderReflection();
+}
+
+function renderLoading(){
+  app.innerHTML = '<div class="loading-line">Loading…</div>';
+}
+
+function renderLanding(){
+  app.innerHTML = `
+    <div class="center-screen">
+      <div class="eyebrow">Before we talk about bias</div>
+      <h1>Let's notice it first.</h1>
+      <p>You'll see five short, ordinary campus scenarios. For each one, answer
+      three quick questions — then watch how the room responded, in real time.</p>
+      <div class="lock-note">🔒 Fully anonymous · no names, no accounts</div>
+      <br>
+      <button class="btn btn-primary" onclick="startPoll()">Begin</button>
+    </div>
+  `;
+}
+
+function progressDots(){
+  let dots = '';
+  for (let i = 0; i < situations.length; i++){
+    let cls = '';
+    if (i === currentSituation) cls = 'current';
+    else if (votedThisSession.has(i)) cls = 'done';
+    dots += `<i class="${cls}"></i>`;
+  }
+  return `<div class="progress">${dots}</div>`;
+}
+
+function renderPoll(){
+  const s = situations[currentSituation];
+  const allAnswered = questions.every(q => currentAnswers[q.id]);
+
+  const questionsHtml = questions.map(q => `
+    <div class="question">
+      <div class="qtext">${q.text}</div>
+      <div class="options">
+        ${q.options.map(opt => `
+          <button class="opt-btn ${currentAnswers[q.id] === opt ? 'selected' : ''}"
+                  onclick="selectOption('${q.id}', '${opt.replace(/'/g,"\\'")}')">
+            ${opt}
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+
+  app.innerHTML = `
+    ${progressDots()}
+    <div class="eyebrow">Situation ${currentSituation + 1} of ${situations.length}</div>
+    <div class="situation-text">${s}</div>
+    ${questionsHtml}
+    <div class="actions">
+      <div>${currentSituation > 0 ? '<button class="btn btn-text" onclick="goBack()">Back</button>' : ''}</div>
+      <button class="btn btn-primary" id="submitBtn" ${allAnswered ? '' : 'disabled'} onclick="submit()">
+        See results
+      </button>
+    </div>
+  `;
+}
+
+function renderResultsLoading(){
+  app.innerHTML = `${progressDots()}<div class="loading-line">Tallying anonymous responses…</div>`;
+}
+
+function renderResults(){
+  const data = resultsCache[currentSituation];
+  if (!data){ renderResultsLoading(); return; }
+
+  const { counts, total } = data;
+  const mine = currentAnswers;
+
+  const blocksHtml = questions.map(q => {
+    const rows = q.options.map(opt => {
+      const c = counts[q.id][opt] || 0;
+      const pct = total > 0 ? Math.round((c / total) * 100) : 0;
+      const isMine = mine[q.id] === opt;
+      return `
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>${opt}${isMine ? '<span class="you-marker">· your answer</span>' : ''}</span>
+            <span class="pct">${pct}%</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width:${pct}%; background:${q.color};"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+    return `<div class="result-block"><div class="qtext">${q.text}</div>${rows}</div>`;
+  }).join('');
+
+  const isLast = currentSituation === situations.length - 1;
+
+  app.innerHTML = `
+    ${progressDots()}
+    <div class="eyebrow">Situation ${currentSituation + 1} of ${situations.length} · Results</div>
+    <div class="situation-text" style="font-size:17px;font-weight:500;color:var(--muted);">${situations[currentSituation]}</div>
+    ${blocksHtml}
+    <div class="response-count">${total} anonymous response${total === 1 ? '' : 's'} · updates live</div>
+    <div class="actions">
+      <div>${currentSituation > 0 ? '<button class="btn btn-text" onclick="goBack()">Back</button>' : ''}</div>
+      <button class="btn btn-primary" onclick="goNext()">${isLast ? 'Finish' : 'Next situation'}</button>
+    </div>
+  `;
+}
+
+function renderReflection(){
+  app.innerHTML = `
+    <div class="center-screen">
+      <div class="eyebrow">What we just saw</div>
+      <h1>These aren't rare cases.</h1>
+      <p>Gender-related bias can show up in ordinary conversations — in classrooms,
+      group projects, organizations, and online spaces. Noticing it is the first
+      step of the bridge.</p>
+      <button class="btn btn-primary" onclick="restart()">Start over</button>
+    </div>
+  `;
+}
+
+/* ---------------- Actions ---------------- */
+
+function startPoll(){
+  screen = 'poll';
+  currentSituation = 0;
+  currentAnswers = {};
+  render();
+}
+
+function selectOption(qid, val){
+  currentAnswers[qid] = val;
+  render();
+}
+
+async function submit(){
+  const btn = document.getElementById('submitBtn');
+  if (btn){ btn.disabled = true; btn.textContent = 'Submitting…'; }
+
+  await submitVote(currentSituation, currentAnswers);
+  votedThisSession.add(currentSituation);
+
+  screen = 'results';
+  renderResultsLoading();
+  const data = await getResults(currentSituation);
+  resultsCache[currentSituation] = data;
+  render();
+}
+
+async function ensureResultsLoaded(index){
+  if (!resultsCache[index]){
+    renderResultsLoading();
+    resultsCache[index] = await getResults(index);
+  }
+}
+
+async function goNext(){
+  if (currentSituation < situations.length - 1){
+    currentSituation++;
+    currentAnswers = {};
+    if (votedThisSession.has(currentSituation)){
+      screen = 'results';
+      await ensureResultsLoaded(currentSituation);
+    } else {
+      screen = 'poll';
+    }
+  } else {
+    screen = 'reflection';
+  }
+  render();
+}
+
+async function goBack(){
+  if (currentSituation > 0){
+    currentSituation--;
+    currentAnswers = {};
+    if (votedThisSession.has(currentSituation)){
+      screen = 'results';
+      await ensureResultsLoaded(currentSituation);
+    } else {
+      screen = 'poll';
+    }
+  }
+  render();
+}
+
+function restart(){
+  screen = 'landing';
+  currentSituation = 0;
+  currentAnswers = {};
+  votedThisSession = new Set();
+  resultsCache = {};
+  render();
+}
+
+/* ---------------- Init ---------------- */
+(async function init(){
+  await detectStorage();
+  renderStatus();
+  screen = 'landing';
+  render();
+})();
+</script>
+</body>
+</html>
